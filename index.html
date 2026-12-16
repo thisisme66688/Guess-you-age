@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>超神準猜中你年齡</title>
+<meta name="claude:search" content="「超神準猜中你年齡」是一個猜年齡的趣味小遊戲。玩家回答四題生活習慣的選擇題，例如手搖飲甜度和放假幾點起床，第五題輸入年齡，結果頁就會宣布猜中年齡，配上一隻跳舞的龍，並列出玩家前面的選擇。黃色系、圓體字、手機優先的心理測驗風格網頁。">
+<meta name="description" content="回答 5 個問題，我就能猜中你的年齡！">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd23f,#2a1c10);
+--card:light-dark(#fffaf0,#3a2817);
+--ink:light-dark(#2a1f14,#fff3dc);
+--soft:light-dark(#6b5640,#d9c3a2);
+--accent:#ff5a36;--sun:#ffd23f;--line:light-dark(#2a1f14,#fff3dc)}
+@supports not (color:light-dark(red,red)){:root{--bg:#ffd23f;--card:#fffaf0;--ink:#2a1f14;--soft:#6b5640;--line:#2a1f14}.opt:hover{background:#fff1c9}.stage::before{background:#fff4c2!important}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:17px/1.55 "Huninn","Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 28px;display:flex;flex-direction:column}
+section{display:none;flex:1;flex-direction:column;gap:18px}
+section.on{display:flex;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2{margin:0;line-height:1.1;font-weight:400}
+h1{font-size:clamp(36px,10vw,50px)}
+h2{font-size:clamp(26px,7vw,32px)}
+p{margin:0}
+.lead{font-size:19px;color:var(--soft)}
+.art{flex:1;display:grid;place-items:center;min-height:200px}
+.art svg{width:min(78%,300px);height:auto}
+button,input{font:inherit;color:inherit}
+.btn{border:3px solid var(--line);border-radius:18px;background:var(--accent);color:#fff;font-size:21px;padding:14px 20px;min-height:58px;cursor:pointer;box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.alt{background:var(--card);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bar{height:12px;border:3px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.step{font-size:15px;color:var(--soft);display:flex;justify-content:space-between}
+.q{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 6px 0 var(--line)}
+.opts{display:grid;gap:12px}
+.opt{text-align:start;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:14px 18px;min-height:58px;font-size:19px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);color:#2a1f14;display:grid;place-items:center;font-weight:400;border:2px solid var(--line)}
+.opt:hover{background:light-dark(#fff1c9,#4a331d)}
+.opt.pick{background:var(--accent);color:#fff}
+form{display:flex;flex-direction:column;gap:14px}
+.age{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:6px 18px}
+.age input{flex:1;border:0;background:none;font-size:40px;padding:6px 0;width:100%;outline:none}
+.age span{font-size:22px}
+.err{color:var(--accent);min-height:1.5em;font-size:16px}
+#result{text-align:center;gap:14px}
+.big{font-size:clamp(30px,9vw,44px);line-height:1.15}
+.big em{font-style:normal;color:var(--accent);font-size:1.5em;display:inline-block;animation:pop .6s .2s both}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.stage{position:relative;display:grid;place-items:center;padding:8px 0}
+.stage::before{content:"";position:absolute;width:min(86%,360px);aspect-ratio:1;border-radius:50%;background:light-dark(#fff4c2,#ffd23f);border:3px solid var(--line)}
+.stage img{position:relative;width:min(100%,400px);height:auto}
+.know{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px 20px;text-align:start;box-shadow:0 6px 0 var(--line)}
+.know h3{margin:0 0 6px;font-size:19px;font-weight:400;color:var(--soft)}
+.know ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.know li{font-size:18px;padding-inline-start:26px;position:relative}
+.know li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:4px}
+.note{font-size:15px;color:var(--soft);min-height:1.4em;overflow-wrap:anywhere}
+.wink{font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section id="start" class="on">
+    <h1>超神準<br>猜中你年齡</h1>
+    <p class="lead">回答 5 個小問題，我就能看穿你幾歲。準到你會起雞皮疙瘩。</p>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 240 260">
+        <path d="M150 6 128 60" stroke="#2a1f14" stroke-width="10" stroke-linecap="round"/>
+        <path d="M150 6 128 60" stroke="#ff5a36" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 74h152l-18 170a12 12 0 0 1-12 10H74a12 12 0 0 1-12-10z" fill="#fffaf0" stroke="#2a1f14" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M60 196h120l-6 48a12 12 0 0 1-12 10H78a12 12 0 0 1-12-10z" fill="#c98a4a"/>
+        <g fill="#2a1f14"><circle cx="86" cy="226" r="10"/><circle cx="112" cy="238" r="10"/><circle cx="138" cy="224" r="10"/><circle cx="160" cy="238" r="9"/><circle cx="100" cy="208" r="8"/><circle cx="148" cy="206" r="8"/></g>
+        <rect x="34" y="58" width="172" height="22" rx="11" fill="#ff5a36" stroke="#2a1f14" stroke-width="6"/>
+        <text x="120" y="168" text-anchor="middle" font-size="90" fill="#ff5a36" stroke="#2a1f14" stroke-width="3" font-family="Huninn,sans-serif">?</text>
+      </svg>
+    </div>
+    <button class="btn" id="go">開始測驗</button>
+  </section>
+
+  <section id="quiz">
+    <div class="step"><span id="num"></span><span>猜年齡中…</span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="q"><h2 id="qt"></h2></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section id="ask">
+    <div class="step"><span>第 5 / 5 題</span><span>最後一題了！</span></div>
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="q"><h2>最後一題：<br>你今年幾歲？</h2></div>
+    <form id="f" novalidate>
+      <label class="age" for="n"><input id="n" type="number" inputmode="numeric" min="1" max="120" placeholder="輸入年齡" autocomplete="off"><span>歲</span></label>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn" type="submit">看結果</button>
+    </form>
+    <p class="wink">放心，這是我們之間的祕密。</p>
+  </section>
+
+  <section id="result">
+    <p class="big">我猜到了！<br>你的年齡就是 <em id="age"></em> 歲！</p>
+    <div class="stage"><img src="assets/dragon.webp" width="420" height="324" alt="一隻跳舞的黑色小龍"></div>
+    <div class="know">
+      <h3>而且我還知道：</h3>
+      <ul id="list"></ul>
+    </div>
+    <p class="wink">很準吧？</p>
+    <div class="row">
+      <button class="btn alt" id="again">再玩一次</button>
+      <button class="btn" id="share">分享給朋友</button>
+    </div>
+    <p class="note" id="note" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+{
+const Q=[
+  {t:'你喝手搖飲都點幾分糖？',o:[['全糖','你喝飲料喜歡點全糖'],['半糖','你喝飲料喜歡點半糖'],['微糖','你喝飲料喜歡點微糖'],['無糖','你喝飲料只點無糖']]},
+  {t:'放假的早上，你通常幾點起床？',o:[['7 點前就醒了','放假時你 7 點前就醒了'],['9 點左右','放假時你 9 點左右起床'],['睡到中午','放假時你會睡到中午'],['鬧鐘？不存在的','放假時你根本不設鬧鐘']]},
+  {t:'手機電量剩多少，你才會去充電？',o:[['還有 80% 就想充','手機剩 80% 你就想充電'],['50% 左右','手機剩一半你就會去充電'],['跳出 20% 警告才充','手機跳出 20% 警告你才去充電'],['剩 1% 還在跟它賭','手機剩 1% 你還在跟它賭']]},
+  {t:'跟朋友聚餐，你通常負責什麼？',o:[['找餐廳訂位','聚餐時你負責找餐廳訂位'],['拍照打卡','聚餐時你負責拍照打卡'],['算錢分帳','聚餐時你負責算錢分帳'],['負責吃就好','聚餐時你只負責吃']]}
+];
+const $=id=>document.getElementById(id);
+let i=0,picks=[],age=0,busy=false;
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
+const render=()=>{
+  const q=Q[i];
+  $('num').textContent=`第 ${i+1} / 5 題`;
+  $('prog').style.width=`${i/5*100+20}%`;
+  $('qt').textContent=q.t;
+  $('opts').innerHTML=q.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[k]}</b><span>${o[0]}</span></button>`).join('');
+  busy=false;
+};
+const start=()=>{i=0;picks=[];$('n').value='';$('err').textContent='';$('note').textContent='';render();show('quiz')};
+$('go').onclick=start;
+$('again').onclick=start;
+$('opts').onclick=e=>{
+  const b=e.target.closest('.opt');if(!b||busy)return;busy=true;
+  b.classList.add('pick');
+  picks[i]=Q[i].o[+b.dataset.k][1];
+  setTimeout(()=>{i++;if(i<Q.length){render();show('quiz')}else{show('ask');setTimeout(()=>$('n').focus(),350)}},280);
+};
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const v=Number($('n').value);
+  if(!Number.isInteger(v)||v<1||v>120){$('err').textContent='請輸入 1 到 120 之間的整數';return}
+  age=v;$('err').textContent='';
+  $('age').textContent=v;
+  $('list').innerHTML='';
+  picks.forEach(p=>{const li=document.createElement('li');li.textContent=p;$('list').appendChild(li)});
+  show('result');
+};
+$('share').onclick=async()=>{
+  const url=location.href.split('#')[0];
+  const text=`我只回答了 5 題，它就猜中我 ${age} 歲！你也來試試看：`;
+  try{if(navigator.share){await navigator.share({title:document.title,text,url});return}}catch(err){if(err&&err.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(`${text}${url}`);$('note').textContent='連結已複製，貼給朋友就可以玩了！'}
+  catch(err){$('note').textContent=`複製這個連結傳給朋友：${url}`}
+};
+}
+</script>
+</body>
+</html>
